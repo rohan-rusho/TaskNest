@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/DashboardFragment">
+
+    <fragment
+        android:id="@+id/DashboardFragment"
+        android:name="com.app_uiyy667_hbbsy.tasknest.ui.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/TasksFragment"
+        android:name="com.app_uiyy667_hbbsy.tasknest.ui.TasksFragment"
+        android:label="Tasks"
+        tools:layout="@layout/fragment_tasks">
+        <action
+            android:id="@+id/action_TasksFragment_to_TaskDetailFragment"
+            app:destination="@id/TaskDetailFragment" />
+        <action
+            android:id="@+id/action_TasksFragment_to_CreateTaskFragment"
+            app:destination="@id/CreateTaskFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/CategoriesFragment"
+        android:name="com.app_uiyy667_hbbsy.tasknest.ui.CategoriesFragment"
+        android:label="Categories"
+        tools:layout="@layout/fragment_categories" />
+
+    <fragment
+        android:id="@+id/SettingsFragment"
+        android:name="com.app_uiyy667_hbbsy.tasknest.ui.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/CreateTaskFragment"
+        android:name="com.app_uiyy667_hbbsy.tasknest.ui.CreateTaskFragment"
+        android:label="Create Task"
+        tools:layout="@layout/fragment_create_task">
+        <argument
+            android:name="taskId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/TaskDetailFragment"
+        android:name="com.app_uiyy667_hbbsy.tasknest.ui.TaskDetailFragment"
+        android:label="Task Details"
+        tools:layout="@layout/fragment_task_detail">
+        <argument
+            android:name="taskId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_TaskDetailFragment_to_CreateTaskFragment"
+            app:destination="@id/CreateTaskFragment" />
+    </fragment>
+
+</navigation>
